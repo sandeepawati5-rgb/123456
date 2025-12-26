@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Tangi 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #ffd6e8, #ff8ccf);
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: white;
+      animation: glow 2s infinite alternate;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff4fa3;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 30px #fff; }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="content">
+    <h1>Happy Birthday Tangi 💖</h1>
+    <button onclick="next()">Tap for Surprise</button>
+  </div>
+
+  <canvas id="fireworks"></canvas>
+
+  <script>
+    let step = 0;
+    function next() {
+      const messages = [
+        "To my Paapu 🌸",
+        "19 looks beautiful on you ✨",
+        "Soft heart, pure soul 💕",
+        "Sister from another mother 🤍",
+        "I’m lucky to have you, always 🫂",
+        "Happy Birthday, forever 🎂💖"
+      ];
+      if (step < messages.length) {
+        document.querySelector("h1").innerText = messages[step];
+        step++;
+      }
+    }
+
+    // Simple fireworks
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+
+    let particles = [];
+    function firework() {
+      for (let i = 0; i < 80; i++) {
+        particles.push({
+          x: innerWidth/2,
+          y: innerHeight/2,
+          vx: Math.random()*6-3,
+          vy: Math.random()*6-3,
+          life: 60
+        });
+      }
+    }
+
+    setInterval(firework, 1200);
+
+    function animate() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach((p,i)=>{
+        p.x+=p.vx; p.y+=p.vy; p.life--;
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        ctx.fillRect(p.x,p.y,3,3);
+        if(p.life<=0) particles.splice(i,1);
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+
+</body>
+</html>
